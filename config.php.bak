@@ -1,0 +1,27 @@
+<?php  // Moodle configuration file
+
+unset($CFG);
+global $CFG;
+$CFG = new stdClass();
+
+$CFG->dbtype    = 'mariadb';      // XAMPP uses MariaDB/MySQL
+$CFG->dblibrary = 'native';
+$CFG->dbhost    = '127.0.0.1';    // 127.0.0.1 is faster than 'localhost' on Windows
+$CFG->dbname    = 'moodle';
+$CFG->dbuser    = 'root';         // XAMPP default user
+$CFG->dbpass    = '';             // XAMPP default password is blank
+$CFG->prefix    = 'mdl_';
+$CFG->dboptions = array (
+  'dbpersist' => 0,
+  'dbport' => '',
+  'dbsocket' => '',
+  'dbcollation' => 'utf8mb4_unicode_ci',
+);
+
+$CFG->wwwroot   = 'http://localhost/moodle';
+$CFG->dataroot  = 'C:\\xampp\\moodledata'; // The data folder outside public web root
+$CFG->admin     = 'admin';
+
+$CFG->directorypermissions = 0777;
+
+require_once(__DIR__ . '/lib/setup.php');

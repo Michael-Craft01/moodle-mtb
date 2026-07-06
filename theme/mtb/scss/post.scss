@@ -1,0 +1,576 @@
+// Import Google Fonts
+@import "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap";
+
+// Variable overrides (these will override the Boost/Bootstrap !default variables)
+$primary: #0A2540; // Deep Corporate Navy
+$success: #357a32;
+$info: #0056B3; // Vibrant Royal Blue
+$link-color: #0056B3; // Vibrant Royal Blue
+$link-hover-color: #004085;
+$body-bg: #FFFFFF;
+$body-color: #333333; // Charcoal Text Gray
+
+// Fonts
+$font-family-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-family-serif: 'Lora', Georgia, "Times New Roman", serif;
+$font-family-base: $font-family-sans-serif;
+$headings-font-family: $font-family-serif;
+
+// Custom styling overrides
+body {
+    font-family: $font-family-base;
+    color: $body-color;
+    background-color: $body-bg;
+    
+    // Background watermark utilizing the MTB logo.
+    // We use a ::before pseudo-element on the body to keep the watermark at a very subtle 3% opacity
+    // and fixed to prevent layout shift or content occlusion.
+    &::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -999;
+        background-image: url([[pix:theme|logo]]); // Moodle SCSS compiler converts this to the logo URL.
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: 50% auto; // 50% width of the viewport, maintaining aspect ratio.
+        opacity: 0.03; // Very subtle (3%) watermark
+        pointer-events: none;
+    }
+}
+
+// Titles and Headings
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: $font-family-serif;
+    color: $primary;
+    font-weight: 600;
+}
+
+// Navigation Bar
+.navbar.navbar-light, .navbar.bg-white {
+    background-color: $primary !important;
+    border-bottom: 2px solid #0056B3;
+    
+    // Change nav links to white/sky-blue
+    .nav-link {
+        color: #E6F0FA !important;
+        font-weight: 500;
+        transition: color 0.2s ease-in-out;
+        
+        &:hover {
+            color: #FFFFFF !important;
+        }
+        
+        &.active {
+            color: #FFFFFF !important;
+            border-bottom: 2px solid #0056B3;
+        }
+    }
+    
+    // Brand/site name
+    .site-name {
+        color: #FFFFFF !important;
+        font-family: $font-family-serif;
+        font-weight: 700;
+    }
+}
+
+// Custom block styling - Sky Blue accent background
+.card, .block {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(10, 37, 64, 0.05); // Subtle shadow using navy
+    background-color: #FFFFFF;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    
+    &:hover {
+        box-shadow: 0 6px 12px rgba(10, 37, 64, 0.08);
+    }
+    
+    .card-body {
+        color: #333333;
+    }
+}
+
+// Highlighted blocks/widgets
+.block.block_html, .card.bg-light {
+    background-color: #E6F0FA !important; // Soft Sky Blue
+    border-color: #b0d4f1;
+}
+
+// Primary button styling
+.btn-primary {
+    background-color: #0056B3 !important; // Vibrant Royal Blue
+    border-color: #0056B3 !important;
+    font-weight: 500;
+    border-radius: 4px;
+    padding: 0.5rem 1.25rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    
+    &:hover, &:focus, &:active {
+        background-color: #004085 !important;
+        border-color: #004085 !important;
+    }
+}
+
+// Secondary buttons
+.btn-secondary {
+    background-color: #E6F0FA !important;
+    border-color: #b0d4f1 !important;
+    color: #0056B3 !important;
+    
+    &:hover {
+        background-color: #d2e4f7 !important;
+        color: #004085 !important;
+    }
+}
+
+// Drawer and Sidebar overrides
+[data-region="drawer"] {
+    background-color: #0A2540 !important; // Navy drawer
+    color: #E6F0FA;
+    
+    .list-group-item {
+        background-color: transparent !important;
+        color: #E6F0FA !important;
+        border: none;
+        
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.05) !important;
+            color: #FFFFFF !important;
+        }
+        
+        &.active {
+            background-color: #0056B3 !important;
+            color: #FFFFFF !important;
+        }
+    }
+}
+
+// Page footer custom styling
+footer#page-footer {
+    background-color: #0A2540 !important;
+    color: #E6F0FA !important;
+    border-top: 4px solid #0056B3;
+    
+    a {
+        color: #FFFFFF !important;
+        text-decoration: underline;
+        
+        &:hover {
+            color: #E6F0FA !important;
+        }
+    }
+}
+
+// Custom Login Page Overrides
+body#page-login-index {
+    background-color: #F8FAFC;
+    
+    // Hide standard watermark on login page to keep it clean
+    &::before {
+        display: none !important;
+    }
+
+    #page-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    #page {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+    
+    // Hide standard footer on login page since we have custom clean look
+    footer#page-footer {
+        background-color: transparent !important;
+        border-top: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        height: 0 !important;
+        overflow: visible !important;
+        
+        .footer-content-popover,
+        .footer-content-debugging {
+            display: none !important;
+        }
+        
+        a {
+            color: #475569 !important;
+            text-decoration: none;
+            
+            &:hover {
+                color: #0056B3 !important;
+            }
+        }
+        
+        .logininfo, .homelink, .tool_dataprivacy {
+            display: none !important;
+        }
+    }
+
+    // Styling the split screen layout
+    .bg-brand-gradient {
+        background: linear-gradient(135deg, rgba(4, 16, 29, 0.92) 0%, rgba(10, 37, 64, 0.82) 60%, rgba(0, 54, 112, 0.65) 100%), url([[pix:theme|login_bg]]) no-repeat center center / cover;
+        min-height: 100vh;
+        z-index: 1;
+        
+        // Premium CSS grid overlay for high-tech professional brand aesthetic
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: 0;
+        }
+    }
+    
+    .ambient-glow {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(0, 212, 178, 0.22) 0%, rgba(0, 86, 179, 0.12) 50%, rgba(10, 37, 64, 0) 70%);
+        filter: blur(65px);
+        top: -100px;
+        left: -100px;
+        z-index: 0;
+        pointer-events: none;
+        animation: pulseGlow 12s ease-in-out infinite alternate;
+    }
+    
+    .branding-content {
+        max-width: 480px;
+        z-index: 2;
+        
+        // Ensure contrast of elements in branding is white and use Inter font like VidPro
+        h1, h2, h3, h4, h5, h6, .display-4 {
+            color: #FFFFFF !important;
+            text-shadow: 0 4px 12px rgba(4, 16, 29, 0.35);
+            font-family: 'Inter', sans-serif !important;
+        }
+        
+        .display-4 {
+            font-size: 3.25rem;
+            line-height: 1.15;
+            font-weight: 800;
+            letter-spacing: -0.035em;
+        }
+        
+        .text-light-blue {
+            color: #F1F7FC !important;
+            font-family: 'Inter', sans-serif !important;
+            font-size: 1.2rem;
+            line-height: 1.65;
+            opacity: 0.95;
+            text-shadow: 0 2px 6px rgba(4, 16, 29, 0.25);
+        }
+        
+        .brand-feature {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.05rem;
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 0.75rem 1.25rem;
+            margin-bottom: 1rem !important;
+            box-shadow: 0 4px 10px rgba(4, 16, 29, 0.1);
+            transition: all 0.3s ease;
+            
+            &:hover {
+                background: rgba(255, 255, 255, 0.08);
+                border-color: rgba(255, 255, 255, 0.15);
+                transform: translateX(4px);
+            }
+            
+            .feature-icon {
+                color: #00D4B2; // Turquoise accent glow
+                font-size: 1.25rem;
+                line-height: 1;
+            }
+        }
+    }
+    
+    .bg-light-gray {
+        background-color: #F8FAFC;
+        min-height: 100vh;
+    }
+    
+    .login-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        max-width: 420px !important;
+        height: auto !important;
+        
+        .login-card-header {
+            width: 100%;
+            margin-bottom: 2rem !important;
+            
+            h2 {
+                font-family: 'Inter', sans-serif;
+                font-size: 2.25rem;
+                font-weight: 700;
+                color: #0F172A;
+                letter-spacing: -0.02em;
+                margin-bottom: 0.5rem;
+            }
+            
+            p.text-muted {
+                color: #64748B !important;
+                font-family: 'Inter', sans-serif;
+                font-size: 0.95rem;
+            }
+        }
+    }
+    
+    // Moodle native login box overrides
+    .login-container {
+        background: #FFFFFF;
+        padding: 2.75rem;
+        border-radius: 16px;
+        box-shadow: 
+            0 4px 6px -1px rgba(15, 23, 42, 0.03), 
+            0 12px 20px -3px rgba(15, 23, 42, 0.04),
+            0 20px 30px -8px rgba(15, 23, 42, 0.06);
+        border: 1px solid #E2E8F0;
+        width: 100% !important;
+        max-width: 420px !important;
+        margin: 0 auto 2rem auto !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        
+        &:hover {
+            box-shadow: 
+                0 10px 20px -5px rgba(15, 23, 42, 0.04), 
+                0 20px 30px -8px rgba(15, 23, 42, 0.06),
+                0 28px 40px -10px rgba(15, 23, 42, 0.08);
+        }
+        
+        #login {
+            margin: 0;
+        }
+        
+        // Hide standard headers/titles inside the card
+        .login-header, h1.login-heading, h2.login-heading, h3 {
+            display: none !important;
+        }
+        
+        // Make standard hidden labels visible above fields like VidPro design
+        label.sr-only {
+            display: block !important;
+            position: static !important;
+            width: auto !important;
+            height: auto !important;
+            margin: 0 0 0.5rem 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            clip: auto !important;
+            clip-path: none !important;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem !important;
+            font-weight: 500 !important;
+            color: #475569 !important;
+        }
+        
+        // Form styling
+        form {
+            margin-top: 0;
+            
+            .form-control {
+                height: auto;
+                padding: 0.85rem 1.15rem;
+                font-size: 0.95rem;
+                border-radius: 8px;
+                border: 1px solid #CBD5E1;
+                background-color: #FFFFFF; // Solid white like VidPro
+                color: #0F172A;
+                font-family: 'Inter', sans-serif;
+                transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+                
+                &::placeholder {
+                    color: #94A3B8;
+                    opacity: 1;
+                }
+                
+                &:focus {
+                    background-color: #FFFFFF;
+                    border-color: #0A2540; // Dark focus border
+                    box-shadow: 0 0 0 4px rgba(10, 37, 64, 0.08);
+                    outline: none;
+                }
+            }
+            
+            // Login button styled as solid dark corporate navy button
+            #loginbtn {
+                background: #0A2540 !important;
+                border: none !important;
+                color: #FFFFFF !important;
+                padding: 0.85rem 1.5rem !important;
+                font-size: 1rem;
+                font-family: 'Inter', sans-serif;
+                font-weight: 600;
+                border-radius: 8px !important;
+                width: 100%;
+                margin-top: 1.25rem;
+                box-shadow: 0 4px 10px rgba(10, 37, 64, 0.1);
+                transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+                
+                &:hover, &:focus {
+                    background: #001a33 !important;
+                    box-shadow: 0 6px 14px rgba(10, 37, 64, 0.18);
+                    transform: translateY(-1px);
+                    outline: none;
+                }
+                
+                &:active {
+                    transform: translateY(1px);
+                    box-shadow: 0 2px 6px rgba(10, 37, 64, 0.1);
+                }
+            }
+        }
+
+        // Clean subtle style for core forgot password link
+        .login-form-forgotpassword {
+            text-align: right;
+            margin-top: 0.5rem;
+            
+            a {
+                font-size: 0.85rem;
+                color: #64748B;
+                font-weight: 500;
+                text-decoration: none;
+                transition: color 0.2s ease;
+                
+                &:hover {
+                    color: #0A2540;
+                }
+            }
+        }
+
+        
+        // Clean divider lines
+        .login-divider {
+            height: 1px;
+            background-color: #E2E8F0;
+            margin: 1.5rem 0;
+            width: 100%;
+        }
+        
+        // Additional login options (guest access, signup link, etc.)
+        .login-instructions, .login-signup, .guestsub {
+            border-top: none; // Handled by divider class or styled cleanly
+            margin-top: 0;
+            padding-top: 0;
+            font-size: 0.85rem;
+            color: #64748B;
+            
+            h2, h5 {
+                font-family: 'Inter', sans-serif;
+                font-size: 0.95rem;
+                font-weight: 600;
+                color: #1E293B;
+                margin-bottom: 0.75rem;
+            }
+            
+            .btn {
+                font-size: 0.85rem;
+                padding: 0.5rem 1rem;
+                border-radius: 6px;
+            }
+        }
+
+        // Modern outline/ghost buttons for secondary actions
+        #loginguestbtn,
+        button[data-modal="alert"] {
+            background: transparent !important;
+            border: 1px solid #CBD5E1 !important;
+            color: #475569 !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-radius: 10px !important;
+            width: 100%;
+            padding: 0.75rem 1.25rem !important;
+            margin-top: 0.5rem;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            &:hover {
+                background-color: #F1F5F9 !important;
+                border-color: #94A3B8 !important;
+                color: #1E293B !important;
+            }
+            
+            &:active {
+                background-color: #E2E8F0 !important;
+            }
+        }
+    }
+
+    // Password field wrap adjustments & toggle styling
+    .password-toggle-wrapper {
+        input {
+            padding-right: 3rem !important;
+        }
+        
+        .password-toggle-btn {
+            transition: color 0.2s ease;
+            &:hover {
+                color: #0056B3 !important;
+            }
+        }
+    }
+
+    // Custom Validation Highlights
+    .is-invalid-custom {
+        border-color: #E11D48 !important;
+        box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.15) !important;
+        background-color: #FFF1F2 !important;
+        
+        &:focus {
+            border-color: #E11D48 !important;
+            box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.2) !important;
+        }
+    }
+
+    // Shake animation
+    .shake-card {
+        animation: shake 0.5s ease-in-out;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-6px); }
+        20%, 40%, 60%, 80% { transform: translateX(6px); }
+    }
+
+    // Button loading state
+    .btn-loading {
+        pointer-events: none;
+        opacity: 0.85;
+    }
+}
+
+// Keyframe Animations
+@keyframes pulseGlow {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(50px, 30px) scale(1.15);
+    }
+    100% {
+        transform: translate(-30px, -50px) scale(0.9);
+    }
+}
+
