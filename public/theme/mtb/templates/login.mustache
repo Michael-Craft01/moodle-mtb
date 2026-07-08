@@ -1,0 +1,23 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+}}
+{{!
+    @template theme_mtb/login
+}}
+{{> theme_mtb/head }}
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+
+<div id="page-wrapper">
+
+    {{{ output.standard_top_of_body_html }}}
+
+    <div id="page" class="mt-0">
+        {{> core/login_layout }}
+    </div>
+    {{> theme_mtb/footer }}
+</div>
+
+</body>
+</html>
