@@ -424,6 +424,9 @@ body#page-my-index {
         position: relative;
         overflow: hidden;
         border: none !important;
+        // Prevent banner from clipping when sidebar is active
+        width: 100%;
+        box-sizing: border-box;
 
         &::after {
             content: "";
@@ -495,6 +498,25 @@ body#page-my-index {
                 animation: progress-bar-stripes 2s linear infinite;
             }
         }
+    }
+
+    // Hide inline Navigation/Settings/Admin blocks — MTB sidebar covers navigation.
+    // These blocks remain accessible through the right block drawer if enabled.
+    #block-region-side-pre,
+    .block_navigation,
+    .block_settings,
+    .block_adminblock {
+        display: none !important;
+    }
+
+    // Let the main content area fill full width
+    #region-main-box {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    #region-main {
+        width: 100% !important;
     }
 }
 
@@ -1164,3 +1186,807 @@ body#page-course-editcategory {
     50% { transform: translate(60px, 40px) scale(1.1); }
     100% { transform: translate(-40px, -60px) scale(0.95); }
 }
+
+// 14. UNIVERSAL MODERN LINK DESIGN SYSTEM
+// A beautiful, simplified, and modern design for all links across the LMS in four states.
+// Excludes main UI elements to prevent style leakage into buttons, navbars, dropdowns, and drawers.
+
+$link-normal-color: #134074 !default; // MTB Steel Navy
+$link-visited-color: #6b628a !default; // Muted Purple-Slate
+$link-hover-color: #0b2545 !default; // Corporate Navy
+$link-active-color: #008f7b !default; // Accessible Accent Teal (Contrast ratio >= 4.5:1)
+
+a:not(.btn):not(.btn-link):not(.nav-link):not(.dropdown-item):not(.dropdown-toggle):not(.list-group-item):not(.list-group-item-action):not(.page-link):not(.badge):not(.tag):not(.carousel-control-prev):not(.carousel-control-next):not(.close):not(.sr-only):not(.yui3-menu-label):not(.yui3-menuitem-content):not(.navbar-brand):not(.site-name):not(.sitename):not(.courseindex-link):not(.courseindex-item):not(.fheader):not(.card-link):not([role="button"]):not([role="menuitem"]):not([data-toggle]):not([data-action]) {
+
+    // Default transitions for smooth micro-animations across all states
+    transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+                text-decoration-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+                text-underline-offset 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    // 1. Unvisited/Normal State (a:link)
+    &:link {
+        color: $link-normal-color;
+        text-decoration: underline;
+        text-decoration-color: rgba($link-normal-color, 0.25);
+        text-underline-offset: 4px;
+        text-decoration-thickness: 1.5px;
+    }
+
+    // 2. Visited State (a:visited)
+    &:visited {
+        color: $link-visited-color;
+        text-decoration-color: rgba($link-visited-color, 0.2);
+    }
+
+    // 3. Hover State (a:hover)
+    &:hover {
+        color: $link-hover-color;
+        text-decoration-color: rgba($link-hover-color, 0.85);
+        text-underline-offset: 2.5px;
+        text-decoration-thickness: 2px;
+    }
+
+    // 4. Active State (a:active)
+    &:active {
+        color: $link-active-color;
+        text-decoration-color: rgba($link-active-color, 0.5);
+    }
+}
+
+
+// =========================================================================
+// 16. NEW CUSTOM DASHBOARD PAGE STYLES (.mtb-dash-body)
+// =========================================================================
+body.mtb-dash-body {
+    background-color: #f8fafc !important;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+
+    #page-wrapper {
+        height: 100%;
+        width: 100%;
+        padding: 0 !important;
+    }
+}
+
+.mtb-layout {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+.mtb-main-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    background-color: #f8fafc;
+    transition: margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Topbar Header styling */
+.mtb-topbar {
+    height: 70px;
+    background-color: #ffffff;
+    border-bottom: 1.5px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    flex-shrink: 0;
+}
+
+.mtb-topbar-greeting {
+    h1 {
+        font-size: 1.35rem !important;
+        font-weight: 800;
+        margin: 0 !important;
+        color: $primary;
+        letter-spacing: -0.03em;
+    }
+    p {
+        font-size: 0.8rem;
+        color: #64748b;
+        margin: 2px 0 0 0 !important;
+        font-weight: 500;
+    }
+}
+
+/* User avatar chip */
+.mtb-user-chip-wrap {
+    position: relative;
+}
+
+.mtb-user-chip {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    padding: 0.35rem 0.85rem 0.35rem 0.35rem;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: #cbd5e1;
+        background-color: #f8fafc;
+    }
+}
+
+.mtb-avatar-img {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.mtb-chip-name {
+    font-family: $headings-font-family;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #334155;
+}
+
+.mtb-chip-caret {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+/* Topbar dropdown */
+.mtb-user-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 220px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(11, 37, 69, 0.08);
+    display: none;
+    flex-direction: column;
+    padding: 0.5rem 0;
+    z-index: 1050;
+
+    &.mtb-dropdown-open {
+        display: flex;
+    }
+}
+
+.mtb-dropdown-header {
+    padding: 0.6rem 1.1rem;
+    font-family: $headings-font-family;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: $primary;
+    border-bottom: 1px solid #f1f5f9;
+    margin-bottom: 0.25rem;
+}
+
+.mtb-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1.1rem;
+    font-family: $headings-font-family;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #475569 !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+
+    .fa {
+        font-size: 0.95rem;
+        color: #64748b;
+    }
+
+    &:hover {
+        background-color: #f1f5f9 !important;
+        color: $primary !important;
+    }
+}
+
+.mtb-dropdown-divider {
+    height: 1px;
+    background-color: #f1f5f9;
+    margin: 0.35rem 0;
+}
+
+.mtb-dropdown-logout {
+    color: #e11d48 !important;
+    &:hover {
+        background-color: #fff1f2 !important;
+    }
+}
+
+/* Dashboard content area */
+.mtb-content {
+    flex: 1;
+    padding: 2.25rem 2rem;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    outline: none;
+}
+
+/* Upcoming Event Banner */
+.mtb-upcoming-banner {
+    background: linear-gradient(135deg, $primary-light 0%, $primary-dark 100%);
+    border-radius: 18px;
+    padding: 1.75rem 2.25rem;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    box-shadow: 0 8px 24px rgba(11, 37, 69, 0.08);
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+        content: "";
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        background: radial-gradient(circle, rgba(0, 212, 178, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+        right: -50px;
+        top: -50px;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+}
+
+.mtb-upcoming-label {
+    font-family: $headings-font-family;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $accent-teal;
+    margin: 0 0 0.35rem 0 !important;
+}
+
+.mtb-upcoming-title {
+    font-size: 1.35rem !important;
+    font-weight: 800;
+    color: #ffffff !important;
+    margin: 0 !important;
+    letter-spacing: -0.02em;
+}
+
+.mtb-upcoming-course {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    margin: 4px 0 0 0 !important;
+    font-weight: 500;
+}
+
+.mtb-upcoming-timer {
+    text-align: right;
+}
+
+.mtb-upcoming-time-label {
+    font-family: $headings-font-family;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #e2e8f0;
+    margin: 0 0 0.35rem 0 !important;
+}
+
+.mtb-countdown {
+    font-family: $headings-font-family;
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: $accent-teal;
+    letter-spacing: 0.02em;
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 0.35rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Sections Header */
+.mtb-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    border-bottom: 1.5px solid #e2e8f0;
+    padding-bottom: 0.75rem;
+}
+
+.mtb-section-title {
+    font-size: 1.2rem !important;
+    font-weight: 800;
+    color: $primary;
+    margin: 0 !important;
+    letter-spacing: -0.02em;
+}
+
+/* Course Cards Grid */
+.mtb-courses-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Premium Course Card (Horizontal Layout) */
+.mtb-course-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 18px;
+    display: flex;
+    overflow: hidden;
+    height: 140px;
+    box-shadow: 0 4px 18px rgba(11, 37, 69, 0.015);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        border-color: rgba(19, 64, 116, 0.2);
+        box-shadow: 0 10px 24px rgba(11, 37, 69, 0.05);
+
+        .mtb-course-thumb {
+            transform: scale(1.03);
+        }
+    }
+}
+
+.mtb-course-thumb {
+    width: 180px;
+    flex-shrink: 0;
+    background-color: #f1f5f9;
+    border-right: 1.5px solid #e2e8f0;
+    transition: transform 0.4s ease;
+}
+
+.mtb-course-body {
+    flex: 1;
+    padding: 1.25rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.mtb-course-title {
+    font-size: 1.1rem !important;
+    font-weight: 700;
+    margin: 0 0 0.35rem 0 !important;
+    color: $primary;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+
+    a {
+        color: inherit;
+        text-decoration: none !important;
+        &:hover {
+            color: $primary-light;
+        }
+    }
+}
+
+.mtb-course-desc {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin: 0 0 0.5rem 0 !important;
+    line-height: 1.4;
+}
+
+.mtb-course-instructor {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+    margin: 0 !important;
+
+    .fa {
+        color: #94a3b8;
+        margin-right: 0.25rem;
+    }
+}
+
+/* Horizontal Progress line */
+.mtb-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.6rem;
+}
+
+.mtb-progress-track {
+    flex: 1;
+    height: 6px;
+    background-color: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.mtb-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, $primary-light 0%, $accent-teal 100%);
+    border-radius: 99px;
+}
+
+.mtb-progress-pct {
+    font-family: $headings-font-family;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: $primary-light;
+    min-width: 32px;
+    text-align: right;
+}
+
+/* Empty states */
+.mtb-empty-state {
+    padding: 4rem 2rem;
+    text-align: center;
+    background: #ffffff;
+    border: 2px dashed #cbd5e1;
+    border-radius: 18px;
+    color: #64748b;
+
+    p {
+        font-size: 0.95rem;
+        margin-bottom: 1.25rem;
+        line-height: 1.5;
+    }
+}
+
+.mtb-empty-icon {
+    font-size: 2.5rem;
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+}
+
+.mtb-empty-link {
+    display: inline-block;
+    background-color: $primary-light;
+    color: #ffffff !important;
+    font-family: $headings-font-family;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    text-decoration: none !important;
+    box-shadow: 0 4px 10px rgba(19, 64, 116, 0.15);
+    transition: all 0.2s ease;
+
+    &:hover {
+        background-color: $primary;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 14px rgba(19, 64, 116, 0.25);
+    }
+}
+
+/* Skeletal Loading placeholders */
+.mtb-skeleton {
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: loadingSkel 1.5s infinite;
+}
+
+.mtb-skeleton-banner {
+    height: 98px;
+    border-radius: 18px;
+}
+
+.mtb-skeleton-card {
+    height: 140px;
+    border-radius: 18px;
+}
+
+@keyframes loadingSkel {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+
+// Responsive: collapse course card to vertical stack on mobile
+@media (max-width: 768px) {
+    .mtb-course-card {
+        height: auto;
+        flex-direction: column;
+    }
+
+    .mtb-course-thumb {
+        width: 100%;
+        height: 120px;
+        border-right: none;
+        border-bottom: 1.5px solid #e2e8f0;
+    }
+}
+
+
+// =========================================================================
+// 17. LAYOUT CENTERING & MY COURSES PAGE POLISH
+// Fixes: banner clipping, content left-alignment, navigation block overflow
+// =========================================================================
+
+// ------------------------------------------------------------------
+// A. General Content Area — Centre & constrain .main-inner on all
+//    pages that use the drawers layout with our MTB sidebar.
+// ------------------------------------------------------------------
+// ------------------------------------------------------------------
+// A. General Content Area — Centre & constrain .main-inner on all
+//    pages that use the drawers layout.
+// ------------------------------------------------------------------
+body.uses-drawers {
+    // Give the .main-inner wrapper a transparent background so the
+    // page-level styles remain in full control of appearance.
+    #page.drawers .main-inner {
+        background-color: transparent !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+
+    // Constrain #page-content to a comfortable readable width and
+    // provide consistent breathing room across all drawers pages.
+    #page-content {
+        padding: 1.75rem 2rem 3rem !important;
+        max-width: 1280px;
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    // The right-hand Navigation block renders inline in the content
+    // area on several pages and creates visual imbalance. It is hidden
+    // so the dedicated block drawer is used instead.
+    #block-region-content {
+        display: none !important;
+    }
+}
+
+// ------------------------------------------------------------------
+// B. My Courses page (body#page-my-courses)
+// ------------------------------------------------------------------
+body#page-my-courses {
+    // Page header banner — ensure it is full-width, rounded, and
+    // vertically centred within its wrapper.
+    #page-header {
+        background: linear-gradient(135deg, #0b2545 0%, #134074 100%) !important;
+        border-radius: 20px !important;
+        padding: 3rem 3rem !important;
+        margin-bottom: 2rem !important;
+        box-shadow: 0 10px 30px rgba(11, 37, 69, 0.12) !important;
+        border: none !important;
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        box-sizing: border-box;
+
+        // Decorative teal orb (mirrors the dashboard header)
+        &::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(0, 212, 178, 0.16) 0%, rgba(255, 255, 255, 0) 70%);
+            right: -80px;
+            top: -80px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        // H1 title on My Courses
+        .page-header-headings h1 {
+            color: #ffffff !important;
+            font-size: 2.4rem !important;
+            font-family: $headings-font-family !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.04em;
+            margin-bottom: 0.5rem !important;
+            text-shadow: 0 2px 8px rgba(5, 22, 46, 0.25);
+        }
+
+        // Suppress Boost's default white-bg header styles on this page
+        .header-inner {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+    }
+
+    // The right-side Navigation block that appears inline in the content
+    // area on this page is redundant — MTB sidebar covers all navigation.
+    // Hide it so the main course overview takes the full available width.
+    #block-region-side-pre,
+    .block_navigation,
+    .block_settings,
+    .block_adminblock {
+        display: none !important;
+    }
+
+    // Ensure the region-main box fills the full width now that the
+    // right block column is removed.
+    #region-main-box {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    #region-main {
+        width: 100% !important;
+    }
+
+    // ------------------------------------------------------------------
+    // Course Overview block — the block_myoverview widget
+    // ------------------------------------------------------------------
+    .block-myoverview,
+    [data-region="myoverview"] {
+        // Remove the double-border that Boost adds to blocks
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+
+        &:hover {
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        // The toolbar row (sort, filter, display switchers)
+        .d-flex.mb-3,
+        .d-flex.mb-1 {
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        // Zero-state (no courses yet) — centre everything properly
+        [data-region="empty-message"] {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem !important;
+            background: #ffffff;
+            border: 2px dashed #cbd5e1;
+            border-radius: 20px;
+            margin-top: 1rem;
+
+            img.empty-placeholder-image-lg {
+                width: 120px;
+                height: 120px;
+                opacity: 0.6;
+                margin-bottom: 1.5rem;
+            }
+
+            h4 {
+                font-family: $headings-font-family !important;
+                font-weight: 800 !important;
+                font-size: 1.5rem !important;
+                color: $primary !important;
+                margin-bottom: 0.75rem !important;
+            }
+
+            p {
+                color: #64748b;
+                font-size: 0.95rem;
+                line-height: 1.6;
+                max-width: 460px;
+                margin-bottom: 2rem !important;
+            }
+
+            // Action button row — centre both buttons
+            #action_bar {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 1rem;
+
+                // "Manage course categories" secondary button
+                .btn-secondary,
+                [data-action="manage-categories"] {
+                    background-color: rgba(19, 64, 116, 0.06) !important;
+                    border: 1.5px solid rgba(19, 64, 116, 0.15) !important;
+                    color: $primary-light !important;
+                    font-weight: 600 !important;
+                    font-family: $headings-font-family !important;
+                    border-radius: 10px !important;
+                    padding: 0.65rem 1.5rem !important;
+                    font-size: 0.9rem !important;
+                    transition: all 0.2s ease !important;
+
+                    &:hover {
+                        background-color: rgba(19, 64, 116, 0.12) !important;
+                        color: $primary !important;
+                        transform: translateY(-1px);
+                    }
+                }
+
+                // "Create course" primary CTA button
+                .btn-primary,
+                [data-action="create-course"] {
+                    background: linear-gradient(135deg, $accent-gold 0%, #d49e00 100%) !important;
+                    border: none !important;
+                    color: #0b2545 !important;
+                    font-weight: 700 !important;
+                    font-family: $headings-font-family !important;
+                    border-radius: 10px !important;
+                    padding: 0.65rem 1.75rem !important;
+                    font-size: 0.9rem !important;
+                    box-shadow: 0 4px 14px rgba(238, 185, 2, 0.25) !important;
+                    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+                    &:hover {
+                        background: linear-gradient(135deg, $accent-gold-hover 0%, #c49200 100%) !important;
+                        box-shadow: 0 6px 20px rgba(238, 185, 2, 0.4) !important;
+                        transform: translateY(-2px) !important;
+                    }
+                }
+            }
+        }
+    }
+
+    // Section heading above the overview block (e.g. "Course overview")
+    .page-content-wrapper > h2,
+    .page-content-wrapper > h3,
+    h2.h4,
+    .course-listing-header {
+        font-family: $headings-font-family !important;
+        font-weight: 800 !important;
+        color: $primary !important;
+        font-size: 1.35rem !important;
+        letter-spacing: -0.02em;
+        margin-bottom: 1.25rem !important;
+    }
+}
+
+// ------------------------------------------------------------------
+// C. Responsive adjustments for the My Courses layout
+// ------------------------------------------------------------------
+@media (max-width: 992px) {
+    body#page-my-courses {
+        #page-header {
+            padding: 2rem 1.5rem !important;
+
+            .page-header-headings h1 {
+                font-size: 1.8rem !important;
+            }
+        }
+    }
+
+    body.uses-drawers {
+        #page-content {
+            padding: 1.25rem 1.25rem 2.5rem !important;
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    body#page-my-courses {
+        #page-header {
+            padding: 1.5rem 1.25rem !important;
+            border-radius: 14px !important;
+
+            .page-header-headings h1 {
+                font-size: 1.5rem !important;
+            }
+        }
+
+        .block-myoverview [data-region="empty-message"] {
+            padding: 2.5rem 1.25rem !important;
+
+            #action_bar {
+                flex-direction: column;
+                width: 100%;
+
+                .btn-primary,
+                .btn-secondary {
+                    width: 100%;
+                    text-align: center;
+                }
+            }
+        }
+    }
+}
+
+

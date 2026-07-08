@@ -29,8 +29,12 @@ services:
       - MOODLE_USERNAME=admin
       - MOODLE_PASSWORD=Admin123!
       - MOODLE_EMAIL=admin@example.com
+      # Skip the Bitnami install/setup scripts on restart — DB is already configured.
+      - MOODLE_SKIP_BOOTSTRAP=yes
     volumes:
-      # Mounts your local codebase folder into the container's web root
+      # Bitnami persistence model:
+      # - /opt/bitnami/moodle = Bitnami's own code (DO NOT MOUNT HERE - breaks startup scripts)
+      # - /bitnami/moodle     = persistence dir; Bitnami copies code here on first run, then serves from it
       - .:/bitnami/moodle
       - moodle_data:/bitnami/moodle_data
     depends_on:

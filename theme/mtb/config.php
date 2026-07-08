@@ -46,3 +46,14 @@ $THEME->usescourseindex = true;
 $THEME->scss = function($theme) {
     return theme_mtb_get_main_scss_content($theme);
 };
+
+// Override the mydashboard page layout with our fully custom WS-driven layout.
+// All other layouts inherit from the boost parent theme.
+$THEME->layouts['mydashboard'] = [
+    'file'          => 'dashboard.php',
+    'regions'       => [],           // no block regions — WS replaces blocks
+    'options'       => [
+        'nonavbar'  => true,         // suppress Boost navbar on dashboard
+        'langmenu'  => false,
+    ],
+];

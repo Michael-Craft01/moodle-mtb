@@ -43,6 +43,7 @@ if (defined('BEHAT_SITE_RUNNING') && get_user_preferences('behat_keep_drawer_clo
 }
 
 $extraclasses = ['uses-drawers'];
+
 if ($courseindexopen) {
     $extraclasses[] = 'drawer-open-index';
 }
@@ -101,7 +102,7 @@ $templatecontext = [
     'hasregionmainsettingsmenu' => !empty($regionmainsettingsmenu),
     'overflow' => $overflow,
     'headercontent' => $headercontent,
-    'addblockbutton' => $addblockbutton
+    'addblockbutton' => $addblockbutton,
 ];
 
 echo $OUTPUT->render_from_template('theme_mtb/drawers', $templatecontext);

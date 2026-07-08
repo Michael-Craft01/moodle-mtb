@@ -1,0 +1,174 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_mtb/dashboard
+
+    Full-page custom dashboard layout.
+    Sidebar navigation + custom topbar + WS-driven course/event content.
+    No Moodle blocks — data is fetched via core_course and core_calendar web services.
+
+    Context variables required:
+    - sitename          (string)  Site short name for sidebar brand
+    - navitems          (array)   [{label, url, faclass, activeclass}]
+    - firstname         (string)  User's first name
+    - fullname          (string)  User's full name
+    - userpictureurl    (string)  URL to user avatar image
+    - userid            (int)     Moodle user ID
+    - profileurl        (string)  URL to user profile page
+    - preferencesurl    (string)  URL to user preferences
+    - logouturl         (string)  URL to log out (includes sesskey)
+    - bodyattributes    (string)  Moodle body tag attributes
+    - output            (object)  Moodle output renderer
+}}
+{{> theme_boost/head }}
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+
+<div id="page-wrapper" class="mtb-dash-page-wrapper">
+
+    {{{ output.standard_top_of_body_html }}}
+
+    <div class="mtb-layout" id="mtb-layout">
+
+        {{! ═══════════════════════════════ SIDEBAR ════════════════════════════ }}
+        <aside class="mtb-sidebar" id="mtb-sidebar" aria-label="Application navigation">
+
+            <div class="mtb-sidebar-brand">
+                <button class="mtb-sidebar-toggle"
+                        id="mtb-sidebar-toggle"
+                        aria-label="Toggle sidebar navigation"
+                        aria-expanded="true"
+                        aria-controls="mtb-sidebar">
+                    <i class="fa fa-bars" aria-hidden="true"></i>
+                </button>
+                <span class="mtb-sidebar-brand-text">{{sitename}}</span>
+            </div>
+
+            <nav class="mtb-sidebar-nav" role="navigation">
+                {{#navitems}}
+                <a href="{{url}}"
+                   class="mtb-sidebar-item {{activeclass}}"
+                   {{#activeclass}}aria-current="page"{{/activeclass}}>
+                    <i class="fa {{faclass}}" aria-hidden="true"></i>
+                    <span class="mtb-sidebar-label">{{label}}</span>
+                </a>
+                {{/navitems}}
+            </nav>
+
+            <div class="mtb-sidebar-bottom">
+                <a href="{{logouturl}}" class="mtb-sidebar-item mtb-logout-item">
+                    <i class="fa fa-sign-out" aria-hidden="true"></i>
+                    <span class="mtb-sidebar-label">Log Out</span>
+                </a>
+            </div>
+
+        </aside>
+
+        {{! ════════════════════════════ MAIN WRAP ════════════════════════════ }}
+        <div class="mtb-main-wrap" id="mtb-main-wrap">
+
+            {{! ── Top Bar ── }}
+            <header class="mtb-topbar" role="banner">
+                <div class="mtb-topbar-greeting">
+                    <h1 class="mtb-greeting" id="mtb-greeting">Welcome, {{firstname}}</h1>
+                    <p class="mtb-topbar-date" id="mtb-date" aria-live="polite"></p>
+                </div>
+                <div class="mtb-topbar-right">
+                    <div class="mtb-user-chip-wrap">
+                        <button class="mtb-user-chip"
+                                id="mtb-user-btn"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                                aria-controls="mtb-user-dropdown">
+                            <img src="{{userpictureurl}}"
+                                 alt="{{fullname}}"
+                                 class="mtb-avatar-img"
+                                 width="36" height="36" />
+                            <span class="mtb-chip-name">{{firstname}}</span>
+                            <i class="fa fa-chevron-down mtb-chip-caret" aria-hidden="true"></i>
+                        </button>
+                        <div class="mtb-user-dropdown"
+                             id="mtb-user-dropdown"
+                             role="menu"
+                             aria-hidden="true">
+                            <div class="mtb-dropdown-header">{{fullname}}</div>
+                            <a href="{{profileurl}}" class="mtb-dropdown-item" role="menuitem">
+                                <i class="fa fa-user-o" aria-hidden="true"></i> View Profile
+                            </a>
+                            <a href="{{preferencesurl}}" class="mtb-dropdown-item" role="menuitem">
+                                <i class="fa fa-cog" aria-hidden="true"></i> Preferences
+                            </a>
+                            <div class="mtb-dropdown-divider" role="separator"></div>
+                            <a href="{{logouturl}}" class="mtb-dropdown-item mtb-dropdown-logout" role="menuitem">
+                                <i class="fa fa-sign-out" aria-hidden="true"></i> Log Out
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            {{! ── Dashboard Content ── }}
+            <main class="mtb-content" id="page" tabindex="-1">
+
+                {{! Upcoming event banner — rendered by dashboard.js }}
+                <section id="mtb-upcoming-wrap" aria-label="Upcoming events">
+                    <div class="mtb-skeleton mtb-skeleton-banner" aria-hidden="true"></div>
+                </section>
+
+                {{! My Courses — rendered by dashboard.js }}
+                <section aria-label="My courses">
+                    <div class="mtb-section-header">
+                        <h2 class="mtb-section-title">My Courses</h2>
+                    </div>
+                    <div id="mtb-courses-grid"
+                         class="mtb-courses-grid"
+                         aria-live="polite"
+                         aria-busy="true">
+                        <div class="mtb-skeleton mtb-skeleton-card" aria-hidden="true"></div>
+                        <div class="mtb-skeleton mtb-skeleton-card" aria-hidden="true"></div>
+                        <div class="mtb-skeleton mtb-skeleton-card" aria-hidden="true"></div>
+                    </div>
+                </section>
+
+                {{!
+                    REQUIRED by Moodle core (core_renderer::header).
+                    The renderer searches the rendered output for this token to split
+                    header from footer.  Without it a coding_exception is thrown.
+                    Hidden from the visual layout via aria-hidden + CSS d-none.
+                }}
+                <div class="d-none" aria-hidden="true">
+                    {{{ output.main_content }}}
+                </div>
+
+            </main>
+
+        </div>{{! end .mtb-main-wrap }}
+    </div>{{! end .mtb-layout }}
+
+    {{{ output.standard_end_of_body_html }}}
+
+</div>{{! end #page-wrapper }}
+
+</body>
+</html>
+{{#js}}
+M.util.js_pending('theme_mtb/dashboard');
+require(['theme_mtb/dashboard'], function(Dashboard) {
+    M.util.js_complete('theme_mtb/dashboard');
+    Dashboard.init({ userid: {{userid}}, firstname: '{{firstname}}' });
+});
+{{/js}}
