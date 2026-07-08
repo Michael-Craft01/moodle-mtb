@@ -72,17 +72,13 @@ define(['jquery'], function($) {
                     setTimeout(function() {
                         loginCard.removeClass('shake-card');
                     }, 500);
-                } else {
-                    // 3. Login Button Spinner & Loading State
-                    // Change content to show a loading state
-                    loginBtn.html('<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>Logging in...');
-                    loginBtn.addClass('btn-loading');
-                    
-                    // Disable submit button after a micro-delay to allow browser submit event to propagate
-                    setTimeout(function() {
-                        loginBtn.prop('disabled', true);
-                    }, 10);
                 }
+                // NOTE: Do NOT manually disable #loginbtn here.
+                // Moodle's core_form/submit module (already initialised by loginform.mustache)
+                // handles submit-button disabling safely via the beforeunload event pattern.
+                // Manually calling .prop('disabled', true) inside a setTimeout races the
+                // browser's form serialization and strips POST fields (including logintoken),
+                // causing authenticate_user_login() to reject the login with AUTH_LOGIN_FAILED.
             });
         }
     };
