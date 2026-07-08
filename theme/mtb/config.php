@@ -27,6 +27,8 @@ defined('MOODLE_INTERNAL') || die();
 // Include lib functions.
 require_once(__DIR__ . '/lib.php');
 
+$CFG->theme = 'mtb';
+
 $THEME->name = 'mtb';
 $THEME->sheets = [];
 $THEME->editor_sheets = [];
