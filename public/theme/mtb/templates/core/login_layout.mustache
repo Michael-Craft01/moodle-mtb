@@ -1,0 +1,19 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+}}
+{{!
+    @template core/login_layout
+}}
+<div id="page-content" class="mtb-login-wrapper">
+    <aside class="mtb-login-branding">
+        {{> core/login_panel }}
+    </aside>
+    <div id="region-main" class="mtb-login-form-container">
+        <div class="login-container">
+            <div class="login-logo">
+                {{#pix}}logo, theme_mtb, MTB Logo{{/pix}}
+            </div>
+            {{{ output.main_content }}}
+        </div>
+    </div>
+</div>
